@@ -468,6 +468,16 @@ async function main() {
     return report.ok ? 0 : 1;
   }
 
+  if (cmd === 'export') {
+    if (dir !== 'douyin-card' || !dir2 || args._.length > 3) {
+      throw new UsageError('ga export douyin-card <game-dir> [--into <card-dir> | --out <dir>] [--lang zh-CN] [--json]');
+    }
+    const { exportDouyinCard, formatExportReport } = await import('./lib/export-douyin-card.mjs');
+    const report = exportDouyinCard(dir2, args);
+    console.log(args.json ? JSON.stringify(report, null, 2) : formatExportReport(report));
+    return report.ok ? 0 : 1;
+  }
+
   if (cmd === 'hub') {
     const { serveHub } = await import('../../gamehub/serve.mjs');
     if (dir || (process.argv.includes('--root') && (!args.root || args.root.startsWith('--')))) {

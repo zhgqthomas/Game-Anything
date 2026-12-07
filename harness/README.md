@@ -331,3 +331,4 @@ fresh session in the same host, then import it with `ga session <kind> <game> --
 - Use [art direction](skills/ga-art-direction/SKILL.md), [onboarding](skills/ga-ux-flow/SKILL.md), [narrative](skills/ga-narrative/SKILL.md), [audio](skills/ga-audio/SKILL.md) and [level design](skills/ga-level-design/SKILL.md) when the build needs that craft.
 - [Art polish](skills/ga-art-polish/SKILL.md), [art review](skills/ga-art-review/SKILL.md),
   [requirements review](skills/ga-review/SKILL.md) and [first play](skills/ga-blind-playtest/SKILL.md) have evidence rubrics.
+- [Douyin Interest Card export](skills/ga-export-douyin-card/SKILL.md) pairs with `ga export douyin-card` to bridge pure rules (`game/ga-kernel.js` + `game/rules.js`), run compliance/engine preflight, and package a game for `@open-dy/interest-card-cli`.

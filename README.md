@@ -149,6 +149,7 @@ Explore **16 launch games on GameHub across ten fields**.
 
 ## News
 
+- **2026-12-07** · Added Douyin Interest Card export (`ga export douyin-card` and the `ga-export-douyin-card` skill) to bridge pure game rules into Feed Card + Landing Page projects.
 - **2026-12-06** · Initial release: the `ga` harness, agent API and 16 launch games on GameHub.
 
 <!-- Star history goes here once the public repository is selected. -->
@@ -351,6 +352,7 @@ Game-Anything is a harness for AI coding tools. It has five layers.
 | `ga checkpoint <dir> style\|greybox` | A review page for the style or the first two minutes. |
 | `ga verify <dir>` | Six checks and a report at `qa/verification.json`. |
 | `ga pack <dir>` | Store covers and, with `--gif`, a gameplay clip. |
+| `ga export douyin-card <dir>` | A zero-DOM rules bridge, compliance preflight, and staged assets for Douyin Interest Card. |
 | `ga publish <dir>` | A registry entry when the game's release checks pass. |
 | `ga hub --root .` | A local GameHub catalogue. |
 
@@ -423,7 +425,31 @@ with GymEnv(command=["npx", "--no-install", "ga", "env", "first-game"]) as env:
 | Browser engines | Engine templates and separate web export routes. [Web export contract](harness/kits/engine-templates/README.md) |
 | Agent runners | Client and runner setup for an external training host. [Environment integration](harness/kits/schemas/game-api.md#local-protocol-and-clients) |
 | Catalogue hosting | Build the gallery, deploy isolated games and configure optional embedding and counters. [GameHub deployment](gamehub/README.md#static-release) |
+| Douyin Interest Card | Run compliance preflight and bridge pure rules (`ga-kernel.js` + `rules.js`) into a Douyin Interest Card project via `@open-dy/interest-card-cli`. [Export skill](harness/skills/ga-export-douyin-card/SKILL.md) |
 | Harness evaluation | Studies and reproducible evaluations of the harness itself. [Evaluation tree](eval/README.md) |
+
+<details>
+<summary>Export a game to Douyin Interest Card</summary>
+
+Douyin Interest Cards run as paired Feed Card + Landing Page projects (no `web-view` / `iframe` or browser DOM). Requires Node.js 22+ for `@open-dy/interest-card-cli`.
+
+```sh
+# 1. Install the official Douyin Interest Card CLI and authorize login
+npx -y --registry https://registry.npmjs.org/ --@open-dy:registry=https://registry.npmjs.org/ @open-dy/interest-card-cli@beta install --skip-login --json
+interest-card-cli login --json
+
+# 2. Create and pull a card project outside the game package
+interest-card-cli create --blank --caller-agent=cursor --json
+interest-card-cli pull <projectId> .ga-tmp/douyin-cards/hanzi --caller-agent=cursor --json
+
+# 3. Export the zero-DOM rules bridge, i18n/knowledge tables, and preflight report
+npx ga export douyin-card games/hanzi --into .ga-tmp/douyin-cards/hanzi --json
+# (Without workspace node_modules: node harness/cli/lib/export-douyin-card.mjs games/hanzi --into .ga-tmp/douyin-cards/hanzi --json)
+```
+
+Follow [ga-export-douyin-card](harness/skills/ga-export-douyin-card/SKILL.md) to wire the Feed Card, Landing Page, `feed/feed-card.json`, sandbox `verify`, mobile `preview` QR, and `publish check`.
+
+</details>
 
 <details>
 <summary>Repository layout</summary>

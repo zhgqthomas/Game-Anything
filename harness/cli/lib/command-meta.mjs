@@ -72,12 +72,14 @@ export const commands = {
   'judge calibrate': ['', 'Prepare or score a reference calibration.', judge + ' judge-evidence-root='],
   publish: ['<dir>', 'Register a portfolio submission or use --preview for a local listing.',
     'registry= level= preview? standalone-root= evidence-root=', 'Release evidence defaults to .ga-tmp/release-evidence/<id> beside registry.json.'],
+  'export douyin-card': ['<game-dir>', 'Prepare a Douyin Interest Card rules bridge, compliance preflight, and staging assets from a Game-Anything package.',
+    'into= out= lang= json', 'Pass --into <card-dir> for a pulled interest-card-cli project or --out <dir> for a standalone staging folder.'],
   ...Object.fromEntries(['review', 'art-review', 'blind'].map((kind) => [`session ${kind}`,
     ['[<dir>]', 'Prepare or import an independent review.', review]])),
   'session role': ['<dir>', 'Prepare a studio role session.', roles],
 };
 
-const parents = new Set(['style', 'content', 'registry', 'assets', 'session']);
+const parents = new Set(['style', 'content', 'registry', 'assets', 'session', 'export']);
 const minOptional = (usage) => usage.split(' ').filter((word) => word.startsWith('<') || word.includes('|')).length;
 const maxPositionals = (usage) => usage.split(' ').filter(Boolean).length;
 

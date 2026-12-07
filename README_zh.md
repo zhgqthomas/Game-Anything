@@ -119,6 +119,7 @@ Game-Anything 是一个简单的学习循环：
 
 ## 近况
 
+- **2026-12-07** · 新增抖音兴趣卡导出命令 `ga export douyin-card` 与 `ga-export-douyin-card` 技能，支持将纯规则内核桥接到抖音兴趣卡（卡面 + 落地页）。
 - **2026-12-06** · 首次发布：`ga` 工具链、智能体接口和 GameHub 上的 16 款首发游戏。
 
 <!-- 确定公开仓库地址后，在这里放收藏趋势图。 -->
@@ -321,6 +322,7 @@ Game-Anything 是装进 AI 编程工具里用的一套制作框架，分五层�
 | `ga checkpoint <dir> style\|greybox` | 定风格或玩前两分钟的评审页。 |
 | `ga verify <dir>` | 六项结果和 `qa/verification.json` 报告。 |
 | `ga pack <dir>` | 商店封面。加 `--gif` 可做实机片段。 |
+| `ga export douyin-card <dir>` | 抖音兴趣卡零 DOM 规则桥接包、合规预检报告和待上传素材。 |
 | `ga publish <dir>` | 游戏满足发布条件时，写入目录登记。 |
 | `ga hub --root .` | 本地游戏大厅。 |
 
@@ -393,7 +395,31 @@ with GymEnv(command=["npx", "--no-install", "ga", "env", "first-game"]) as env:
 | 游戏引擎 | 引擎模板和网页导出方式。[网页导出约定](harness/kits/engine-templates/README.md) |
 | 训练平台 | 把客户端和运行器接到外部训练平台。[环境接入](harness/kits/schemas/game-api.md#local-protocol-and-clients) |
 | 游戏大厅 | 构建和部署大厅，也可以嵌入其他页面或接计数服务。[大厅部署](gamehub/README.md#static-release) |
+| 抖音兴趣卡 | 做合规与引擎预检，并将纯规则内核（`ga-kernel.js` + `rules.js`）桥接到 `@open-dy/interest-card-cli` 兴趣卡工程。[导出技能](harness/skills/ga-export-douyin-card/SKILL.md) |
 | 框架评测 | 研究记录和能复跑的框架评测。[评测目录](eval/README.md) |
+
+<details>
+<summary>将小游戏导出并发布到抖音兴趣卡</summary>
+
+抖音兴趣卡采用「信息流卡面 + 兴趣卡落地页」一体化形态（禁用 `web-view` / `iframe` 与浏览器 DOM），需使用 Node.js 22+ 安装官方 CLI：
+
+```sh
+# 1. 安装抖音兴趣卡 CLI 并完成创作者中心授权登录
+npx -y --registry https://registry.npmjs.org/ --@open-dy:registry=https://registry.npmjs.org/ @open-dy/interest-card-cli@beta install --skip-login --json
+interest-card-cli login --json
+
+# 2. 在游戏包外部新建并拉取空白兴趣卡工程
+interest-card-cli create --blank --caller-agent=cursor --json
+interest-card-cli pull <projectId> .ga-tmp/douyin-cards/hanzi --caller-agent=cursor --json
+
+# 3. 导出零 DOM 规则桥接包、中文词条、知识库与合规预检报告
+npx ga export douyin-card games/hanzi --into .ga-tmp/douyin-cards/hanzi --json
+# （若未安装仓库依赖，可直接运行：node harness/cli/lib/export-douyin-card.mjs games/hanzi --into .ga-tmp/douyin-cards/hanzi --json）
+```
+
+按 [ga-export-douyin-card](harness/skills/ga-export-douyin-card/SKILL.md) 完成卡面、落地页与 `feed/feed-card.json` 适配后，即可通过 `interest-card-cli push` / `verify` / `preview` / `publish check` 完成校验、真机扫码预览与提审。
+
+</details>
 
 <details>
 <summary>仓库目录</summary>

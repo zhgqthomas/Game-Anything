@@ -111,3 +111,7 @@ Share the resulting report for the reviewed build. Community CI does not use the
 - [ ] `npx ga pack` covers exist in the shipped languages and both shapes, and the GIF shows the core action. The trailer plays, the hub preview and cover fit the measured limits, and screenshots and video match that exact build. Check media rights and required credits before staging public files.
 - [ ] The existing six release checks and owner decision have evidence for this build. Record outstanding issues and their owners. Confirm the support or feedback route and prepare a short build note when sharing an update.
 - [ ] Open the staged delivery with the actual links and media once. Publish only when authorized, then verify it from the destination.
+
+## External platform distribution
+
+- **Douyin Interest Card (抖音兴趣卡)**: See [ga-export-douyin-card](../ga-export-douyin-card/SKILL.md) to run compliance preflight, bridge pure rules (`npx ga export douyin-card <game-dir>`), and deliver a paired Feed Card + Landing Page through `@open-dy/interest-card-cli`.
